@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Note of Gratitude — Ann · Student 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Ann1.css" />
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+
+<!-- ANNA TARE'S SECTION 01  -->
+<section class="section">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="counter">01 / 06</div>
+    <div class="page-label">Message</div>
+    <div class="divider-line"></div>
+
+    <h1 class="headline">
+      Thank You,<br>
+      <em>Ms. Rachael.</em>
+    </h1>
+
+    <p class="message">
+      To our amazing <strong>SheCodeAfrica Frontend Mentor</strong> —<br><br> Ms Rachael,
+      Thank you for your patience, guidance, and unwavering support throughout this journey.
+      Your ability to simplify complex concepts has truly made a difference in my growth
+      as a frontend developer.<br><br>
+
+      I know, I know, I barely attended the classes, 
+      but I went through every single one of the recordings and as promised I will engage more in communities.<br><br>
+      Because of you, I write code with clarity, design with purpose, and approach
+      challenges with courage. You are shaping not just developers,
+      but <strong>capable engineers in tech</strong>.
+    </p>
+
+    <p class="skills-label">Skills Demonstrated</p>
+
+    <div class="skills">
+      <div class="chip" data-skill="HTML">HTML</div>
+      <div class="chip" data-skill="CSS">CSS</div>
+      <div class="chip" data-skill="JavaScript">JavaScript</div>
+      <div class="chip" data-skill="Responsive Design">Responsive Design</div>
+      <div class="chip" data-skill="CSS Animations">CSS Animations</div>
+      <div class="chip" data-skill="Teamwork">Teamwork</div>
+    </div>
+
+    <div class="signature">
+      <div class="sig-dash"></div>
+      <div>
+        <div class="sig-name">Anna Tare</div>
+        <div class="sig-sub">Student 01 · SheCodeAfrica</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="big-number">01</div>
+    <div class="right-label">→ Student 01 of 06 · Frontend Cohort</div>
+
+    <div class="card-area">
+      <div class="card-title">A Journey of Growth</div>
+      <div class="card-body">
+        3 weeks of building, breaking, debugging, and creating.
+        Every line of code was a step forward — guided by an extraordinary mentor.
+      </div>
+      <div class="card-footer">
+        <div class="card-tag">Frontend · 2026</div>
+        <button class="celebrate-btn" id="celebrateBtn">Celebrate ✦</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  /* CURSOR GLOW */
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  /* TOAST */
+  function showToast(msg, dur = 2600) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), dur);
+  }
+
+  /* CONFETTI */
+  function launchConfetti(x, y, count = 44) {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const COLORS = ['#c0522a','#d9754e','#f2ece0','#1a1612','#b5ac9e','#e8e0d0'];
+    const pieces = [];
+
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 7 + 2.5;
+      pieces.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - Math.random() * 3,
+        r: Math.random() * 5 + 2,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 10,
+        alpha: 1,
+        rect: Math.random() > 0.5,
+      });
+    }
+
+    let frame;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.22;
+        p.rot += p.rotV;
+        p.alpha -= 0.016;
+        if (p.alpha <= 0) continue;
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        if (p.rect) ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r);
+        else { ctx.beginPath(); ctx.arc(0, 0, p.r * 0.55, 0, Math.PI*2); ctx.fill(); }
+        ctx.restore();
+      }
+      if (alive) frame = requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    if (frame) cancelAnimationFrame(frame);
+    animate();
+  }
+
+  /* CELEBRATE BUTTON */
+  const btn = document.getElementById('celebrateBtn');
+  const msgs = [
+    '🎉 Thank you, Mentor! You changed our lives.',
+    '✨ From confusion to clarity — thank you!',
+    '💛 Six students, one incredible journey.',
+    '🚀 Built with everything you taught us.',
+    '🌟 Grateful, always.',
+  ];
+  let idx = 0;
+
+  btn.addEventListener('click', function(e) {
+    const r = e.target.getBoundingClientRect();
+    launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 52);
+    showToast(msgs[idx % msgs.length]);
+    idx++;
+
+    const floatEmojis = ['🎓','✨','💛','🚀','🌸','⭐','🎉'];
+    const el = document.createElement('div');
+    el.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+    el.style.cssText = `
+      position:fixed; font-size:28px; pointer-events:none; z-index:997;
+      left:${r.left + r.width/2 - 14}px; top:${r.top - 10}px;
+      animation: floatUp 1.1s ease-out forwards;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  });
+
+  /* SKILL CHIPS */
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const skill = this.dataset.skill;
+      showToast(`✓ ${skill} — skill unlocked!`, 2000);
+      const r = this.getBoundingClientRect();
+      launchConfetti(r.left + r.width/2, r.top, 20);
+    });
+  });
+
+  /* INJECT FLOATUP */
+  const s = document.createElement('style');
+  s.textContent = `@keyframes floatUp { 0% { opacity:1; transform:translateY(0) scale(1); } 100% { opacity:0; transform:translateY(-120px) scale(0.4) rotate(18deg); } }`;
+  document.head.appendChild(s);
+</script>
+</body>
+</html>
